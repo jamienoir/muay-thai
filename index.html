@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RETURN TO FIGHTING SHAPE</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E8170A;
+    --red-dark: #9B0F07;
+    --red-glow: rgba(232,23,10,0.15);
+    --gold: #C9A84C;
+    --black: #0A0A0A;
+    --grey-900: #111111;
+    --grey-800: #1A1A1A;
+    --grey-700: #252525;
+    --grey-600: #333333;
+    --grey-400: #666666;
+    --grey-200: #AAAAAA;
+    --white: #F0EDE8;
+    --font-display: 'Barlow Condensed', sans-serif;
+    --font-body: 'Barlow', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    padding: 60px 24px 48px;
+    text-align: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--grey-700);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse, rgba(232,23,10,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(52px, 10vw, 100px);
+    font-weight: 900;
+    line-height: 0.9;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    color: var(--white);
+  }
+
+  .hero-title span {
+    color: var(--red);
+    display: block;
+  }
+
+  .hero-sub {
+    margin-top: 20px;
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--grey-200);
+    letter-spacing: 0.05em;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--red);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--grey-400);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ===== MANIFESTO ===== */
+  .manifesto {
+    background: var(--red);
+    padding: 20px 24px;
+    text-align: center;
+  }
+
+  .manifesto p {
+    font-family: var(--font-display);
+    font-size: clamp(14px, 2vw, 17px);
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  /* ===== PHASE TABS ===== */
+  .tab-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 16px 60px;
+  }
+
+  .tab-nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    margin-bottom: 32px;
+    background: var(--grey-900);
+    padding: 4px;
+    border-radius: 4px;
+  }
+
+  .tab-btn {
+    background: transparent;
+    border: none;
+    color: var(--grey-400);
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 12px 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 2px;
+  }
+
+  .tab-btn:hover { color: var(--white); }
+
+  .tab-btn.active {
+    background: var(--red);
+    color: var(--white);
+  }
+
+  .tab-btn .tab-num {
+    display: block;
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ===== PHASE HEADER ===== */
+  .phase-header {
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--grey-700);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .phase-tag {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .phase-name {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 6vw, 60px);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.95;
+  }
+
+  .phase-desc {
+    font-size: 14px;
+    color: var(--grey-200);
+    line-height: 1.6;
+    max-width: 380px;
+  }
+
+  .phase-meta {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .phase-weeks {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--red);
+    line-height: 1;
+  }
+
+  .phase-weeks-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--grey-400);
+    text-transform: uppercase;
+  }
+
+  /* ===== WEEKLY SCHEDULE ===== */
+  .section-label {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    color: var(--grey-400);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 40px;
+  }
+
+  @media (max-width: 600px) {
+    .schedule-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .day-card {
+    background: var(--grey-800);
+    border: 1px solid var(--grey-700);
+    padding: 10px 6px;
+    text-align: center;
+    border-radius: 2px;
+  }
+
+  .day-card.rest {
+    background: var(--grey-900);
+    border-color: var(--grey-800);
+  }
+
+  .day-card.active-day {
+    background: var(--red-glow);
+    border-color: var(--red-dark);
+  }
+
+  .day-name {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--grey-400);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .day-focus {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--white);
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+
+  .day-card.rest .day-focus { color: var(--grey-600); }
+
+  /* ===== WORKOUTS ===== */
+  .workouts-grid {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .workout-card {
+    background: var(--grey-900);
+    border: 1px solid var(--grey-700);
+    border-left: 3px solid var(--red);
+    padding: 20px 24px;
+    border-radius: 0 2px 2px 0;
+  }
+
+  .workout-card.secondary {
+    border-left-color: var(--gold);
+  }
+
+  .workout-card.recovery {
+    border-left-color: var(--grey-600);
+  }
+
+  .workout-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .workout-day-badge {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--grey-400);
+    text-transform: uppercase;
+  }
+
+  .workout-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-top: 2px;
+    color: var(--white);
+  }
+
+  .workout-duration {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--red);
+    letter-spacing: 0.1em;
+    background: var(--red-glow);
+    padding: 4px 10px;
+    border: 1px solid var(--red-dark);
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .workout-card.secondary .workout-duration {
+    color: var(--gold);
+    background: rgba(201,168,76,0.1);
+    border-color: rgba(201,168,76,0.3);
+  }
+
+  .exercise-list {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+
+  .exercise-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    background: var(--grey-800);
+    border-radius: 2px;
+  }
+
+  .exercise-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--white);
+  }
+
+  .exercise-name .equip-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-left: 6px;
+    opacity: 0.8;
+  }
+
+  .exercise-sets {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--red);
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  .workout-note {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: var(--grey-800);
+    border-left: 2px solid var(--gold);
+    font-size: 13px;
+    color: var(--grey-200);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* ===== CIRCUIT ===== */
+  .circuit-block {
+    background: var(--grey-800);
+    border: 1px solid var(--grey-700);
+    padding: 16px 20px;
+    margin-top: 12px;
+    border-radius: 2px;
+  }
+
+  .circuit-title {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  /* ===== RULES ===== */
+  .rules-section {
+    margin-bottom: 40px;
+  }
+
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .rule-card {
+    background: var(--grey-800);
+    border: 1px solid var(--grey-700);
+    padding: 16px 18px;
+    border-radius: 2px;
+  }
+
+  .rule-num {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--red);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .rule-title {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .rule-body {
+    font-size: 13px;
+    color: var(--grey-200);
+    line-height: 1.5;
+  }
+
+  /* ===== NUTRITION ===== */
+  .nutrition-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+
+  .macro-card {
+    background: var(--grey-800);
+    border: 1px solid var(--grey-700);
+    padding: 20px;
+    text-align: center;
+    border-radius: 2px;
+  }
+
+  .macro-icon {
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+
+  .macro-name {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--grey-400);
+    margin-bottom: 4px;
+  }
+
+  .macro-target {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--white);
+  }
+
+  .macro-unit {
+    font-size: 12px;
+    color: var(--grey-400);
+    margin-top: 2px;
+  }
+
+  /* ===== DIVIDER ===== */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--grey-700);
+    margin: 32px 0;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    border-top: 1px solid var(--grey-700);
+    padding: 24px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--grey-600);
+    letter-spacing: 0.1em;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+  }
+
+  /* ===== PROGRESS TRACKER ===== */
+  .progress-bar-wrapper {
+    margin-bottom: 32px;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--grey-400);
+    margin-bottom: 8px;
+    font-family: var(--font-display);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .progress-track {
+    height: 4px;
+    background: var(--grey-700);
+    border-radius: 2px;
+    display: flex;
+    gap: 2px;
+    overflow: hidden;
+  }
+
+  .progress-segment {
+    height: 100%;
+    flex: 1;
+    background: var(--grey-700);
+    transition: background 0.3s;
+  }
+
+  .progress-segment.p1 { background: var(--red-dark); }
+  .progress-segment.p2 { background: var(--red); }
+  .progress-segment.p3 { background: var(--gold); }
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">12-Week Programme</div>
+  <h1 class="hero-title">
+    Return to
+    <span>Fighting Shape</span>
+  </h1>
+  <p class="hero-sub">You still have the skills. This plan rebuilds the engine. Aggressive. Progressive. No excuses.</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">12</div>
+      <div class="stat-label">Weeks</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Phases</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5×</div>
+      <div class="stat-label">Per Week</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Pieces of Kit</div>
+    </div>
+  </div>
+</div>
+
+<!-- MANIFESTO -->
+<div class="manifesto">
+  <p>The brain remembers everything. The body just needs time to catch up. Give it no choice.</p>
+</div>
+
+<!-- TABS -->
+<div class="tab-container">
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-bar-wrapper">
+    <div class="progress-label">
+      <span>Week 1</span>
+      <span>Week 4</span>
+      <span>Week 8</span>
+      <span>Week 12</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-segment p1"></div><div class="progress-segment p1"></div><div class="progress-segment p1"></div><div class="progress-segment p1"></div>
+      <div class="progress-segment p2"></div><div class="progress-segment p2"></div><div class="progress-segment p2"></div><div class="progress-segment p2"></div>
+      <div class="progress-segment p3"></div><div class="progress-segment p3"></div><div class="progress-segment p3"></div><div class="progress-segment p3"></div>
+    </div>
+  </div>
+
+  <div class="tab-nav">
+    <button class="tab-btn active" onclick="showTab('phase1')">
+      <span class="tab-num">01</span>Survive
+    </button>
+    <button class="tab-btn" onclick="showTab('phase2')">
+      <span class="tab-num">02</span>Adapt
+    </button>
+    <button class="tab-btn" onclick="showTab('phase3')">
+      <span class="tab-num">03</span>Attack
+    </button>
+    <button class="tab-btn" onclick="showTab('rules')">
+      <span class="tab-num">⚙</span>Rules
+    </button>
+  </div>
+
+  <!-- ======= PHASE 1 ======= -->
+  <div id="phase1" class="tab-panel active">
+    <div class="phase-header">
+      <div>
+        <div class="phase-tag">Phase 01 — Foundation</div>
+        <div class="phase-name">Survive</div>
+        <p class="phase-desc" style="margin-top:12px">Rebuild your aerobic base, grease movement patterns, and start burning fat consistently. This phase feels uncomfortable because you're building a new normal. Show up every session — that's the only rule that matters right now.</p>
+      </div>
+      <div class="phase-meta">
+        <div class="phase-weeks">1–4</div>
+        <div class="phase-weeks-label">Weeks</div>
+      </div>
+    </div>
+
+    <p class="section-label">Weekly Schedule</p>
+    <div class="schedule-grid">
+      <div class="day-card active-day"><div class="day-name">Mon</div><div class="day-focus">Strength</div></div>
+      <div class="day-card active-day"><div class="day-name">Tue</div><div class="day-focus">Cardio + Core</div></div>
+      <div class="day-card rest"><div class="day-name">Wed</div><div class="day-focus">Rest</div></div>
+      <div class="day-card active-day"><div class="day-name">Thu</div><div class="day-focus">Power</div></div>
+      <div class="day-card active-day"><div class="day-name">Fri</div><div class="day-focus">Strength</div></div>
+      <div class="day-card active-day"><div class="day-name">Sat</div><div class="day-focus">Conditioning</div></div>
+      <div class="day-card rest"><div class="day-name">Sun</div><div class="day-focus">Rest</div></div>
+    </div>
+
+    <p class="section-label">Workouts</p>
+    <div class="workouts-grid">
+
+      <!-- MON -->
+      <div class="workout-card">
+        <div class="workout-header">
+          <div>
+            <div class="workout-day-badge">Monday</div>
+            <div class="workout-title">Full Body Strength</div>
+          </div>
+          <div class="workout-duration">45–55 min</div>
+        </div>
+        <ul class="exercise-list">
+          <li class="exercise-item"><span class="exercise-name">Goblet Squat <span class="equip-tag">KB</span></span><span class="exercise-sets">3 × 12</span></li>
+          <li class="exercise-item"><span class="exercise-name">Dumbbell Romanian Deadlift <span class="equip-tag">DB</span></span><span class="exercise-sets">3 × 10</span></li>
+          <li class="exercise-item"><span class="exercise-name">Flat DB Bench Press <span class="equip-tag">DB + Bench</span></span><span class="exercise-sets">3 × 10</span></li>
+          <li class="exercise-item"><span class="exercise-name">Bent-Over DB Row <span class="equip-tag">DB</span></span><span class="exercise-sets">3 × 10 each</span></li>
+          <li class="exercise-item"><span class="exercise-name">DB Overhead Press <span class="equip-tag">DB</span></span><span class="exercise-sets">3 × 10</span></li>
+          <li class="exercise-item"><span class="exercise-name">Plank Hold <span class="equip-tag">BW</span></span><span class="exercise-sets">3 × 30–45s</span></li>
+        </ul>
+        <div class="workout-note">90 sec rest between sets. Go moderate weight — last 2 reps should be tough, not failure. Each week add small plates or 1 extra rep.</div>
+      </div>
+
+      <!-- TUE -->
+      <div class="workout-card secondary">
+        <div class="workout-header">
+          <div>
+            <div class="workout-day-badge">Tuesday</div>
+            <div class="workout-title">Cardio + Core</div>
+          </div>
+          <div class="workout-duration">40–50 min</div>
+        </div>
+        <ul class="exercise-list">
+          <li class="exercise-item"><span class="exercise-name">DB Farmer's Carry <span class="equip-tag">DB</span></span><span class="exercise-sets">5 × 40m</span></li>
+          <li class="exercise-item"><span class="exercise-name">KB Deadlift <span class="equip-tag">KB</span></span><span class="exercise-sets">3 × 15</span></li>
+          <li class="exercise-item"><span class="exercise-name">Mountain Climbers <span class="equip-tag">BW</span></span><span class="exercise-sets">4 × 25</span></li>
+          <li class="exercise-item"><span class="exercise-name">KB Renegade Row <span class="equip-tag">KB</span></span><span class="exercise-sets">4 × 10 each</span></li>
+          <li class="exercise-item"><span class="exercise-name">Flutter Kicks <span class="equip-tag">BW</span></span><span class="exercise-sets">3 × 20</span></li>
+          <li class="exercise-item"><span class="exercise-name">Steady Brisk Walk/Jog <span class="equip-tag">BW</span></span><span class="exercise-sets">20 min</span></li>
+        </ul>
+        <div class="workout-note">Walk/jog at end: alternate 2 min fast walk, 1 min jog. Don't gas out — sustainable pace. This is aerobic base work. Farmer's carries are brutal for grip and core stability — use the heaviest DBs you can manage.</div>
+      </div>
+
+      <!-- THU -->
+      <div class="workout-card">
+        <div class="workout-header">
+          <div>
+            <div class="workout-day-badge">Thursday</div>
+            <div class="workout-title">Power + Explosive Work</div>
+          </div>
+          <div class="workout-duration">40–45 min</div>
+        </div>
+        <ul class="exercise-list">
+          <li class="exercise-item"><span class="exercise-name">KB Swing (heavy) <span class="equip-tag">KB</span></span><span class="exercise-sets">5 × 15</span></li>
+          <li class="exercise-item"><span class="exercise-name">DB Power Clean <span class="equip-tag">DB</span></span><span class="exercise-sets">4 × 10</span></li>
+          <li class="exercise-item"><span class="exercise-name">DB Thruster <span class="equip-tag">DB</span></span><span class="exercise-sets">3 × 10</span></li>
+          <li class="exercise-item"><span class="exercise-name">Explosive Push-Up <span class="equip-tag">BW</span></span><span class="exercise-sets">3 × 8</span></li>
+          <li class="exercise-item"><span class="exercise-name">Jump Squat <span class="equip-tag">BW</span></span><span class="exercise-sets">3 × 10</span></li>
+          <li class="exercise-item"><span class="exercise-name">Dead Bug <span class="equip-tag">BW</span></span><span class="exercise-sets">3 × 10 each</span></li>
+        </ul>
+        <div class="workout-note">KB swings are the most important exercise in this plan — hip hinge and power at the same time. DB power cleans (deadlift the DBs then explosively pull to shoulder height) mirror the same hip drive. Film yourself to check form if you're unsure.</div>
+      </div>
+
+      <!-- FRI -->
+      <div class="workout-card">
+        <div class="workout-header">
+          <div>
+            <div class="workout-day-badge">Friday</div>
+            <div class="workout-title">Lower Body Strength</div>
+          </div>
+          <div class="workout-duration">40–45 min</div>
+        </div>
+        <ul class="exercise-list">
+          <li class="exercise-item"><span class="exercise-name">DB Bulgarian Split Squat <span class="equip-tag">DB + Bench</span></span><span class="exercise-sets">3 × 10 each</span></li>
+          <li class="exercise-item"><span class="exercise-name">DB Walking Lunge <span class="equip-tag">DB</span></span><span class="exercise-sets">3 × 12 each</span></li>
+          <li class="exercise-item"><span class="exercise-name">Bench Step-Up <span class="equip-tag">Bench</span></span><span class="exercise-sets">3 × 12 each</span></li>
+          <li class="exercise-item"><span class="exercise-name">Glute Bridge <span class="equip-tag">DB</span></span><span class="exercise-sets">3 × 15</span></li>
+          <li class="exercise-item"><span class="exercise-name">Calf Raises <span class="equip-tag">DB</span></span><span class="exercise-sets">3 × 20</span></li>
+          <li class="exercise-item"><span class="exercise-name">Side Plank <span class="equip-tag">BW</span></span><span class="exercise-sets">2 × 30s each</span></li>
+        </ul>
+        <div class="workout-note">Lower body power is your kicking engine. Bulgarian split squats will humble you — start light, own the movement.</div>
+      </div>
+
+      <!-- SAT -->
+      <div class="workout-card secondary">
+        <div class="workout-header">
+          <div>
+            <div class="workout-day-badge">Saturday</div>
+            <div class="workout-title">Conditioning Circuit</div>
+          </div>
+          <div class="workout-duration">35–40 min</div>
+        </div>
+        <div class="circuit-block">
+          <div class="circuit-title">5 Rounds — 45s Work / 15s Rest — 2 min between rounds</div>
+          <ul class="exercise-list">
+            <li class="exercise-item"><span class="exercise-name">KB Swing <span class="equip-tag">KB</span></span><span class="exercise-sets">45s</span></li>
+            <li class="exercise-item"><span class="exercise-name">Push-Ups <span class="equip-tag">BW</span></span><span class="exercise-sets">45s</span></li>
+            <li class="exercise-item"><span class="exercise-name">KB Goblet Squat <span class="equip-tag">KB</span></span><span class="exercise-sets">45s</span></li>
+            <li class="exercise-item"><span class="exercise-name">Mountain Climbers <span class="equip-tag">BW</span></span><span class="exercise-sets">45s</span></li>
+            <li class="exercise-item"><span class="exercise-name">Sprawl + Explosive Push-Up <span class="equip-tag">BW</span></span><span class="exercise-sets">45s</span></li>
+          </ul>
+        </div>
+        <div class="workout-note">Sprawl + explosive push-up: drop to the floor fast (the sprawl), do one explosive push-up, jump back to feet. This is your striking conditioning substitute — it replicates the same burst of explosive output and gets your heart rate to the same place fast.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======= PHASE 2 ======= -->
+  <div id="phase2" class="tab-panel">
+    <div class="phase-header">
+      <div>
+        <div class="phase-tag">Phase 02 — Development</div>
+        <div class="phase-name">Adapt</div>
+        <p class="phase-desc" style="margin-top:12px">The engine is running. Now we push it harder. Intensity goes up, rest periods drop, and the workouts start resembling real fight conditioning. By the end of this phase you'll know you're getting somewhere.</p>
+      </div>
+      <div class="phase-meta">
+        <div class="phase-weeks">5–8</div>
+        <div class="phase-weeks-label">Weeks</div>
+      </div>
+    </div>
+
+    <p class="section-label">Weekly Schedule</p>
+    <div class="schedule-grid">
+      <div class="day-card active-day"><div class="day-name">Mon</div><div class="day-focus">Heavy Strength</div></div>
+      <div class="day-card active-day"><div class="day-name">Tue</div><div class="day-focus">Conditioning</div></div>
+      <div class="day-card active-day"><div class="day-name">Wed</div><div class="day-focus">Mobility</div></div>
+      <div class="day-card active-day"><div class="day-name">Thu</div><div class="day-focus">Power</div></div>
+      <div class="day-card active-day"><div class="day-name">Fri</div><div class="day-focus">Strength</div></div>
+      <div class="day-card active-day"><div class="day-name">Sat</div><div class="day-focus">Fight Sim</div></div>
+      <div class="day-card rest"><div class="day-name">Sun</div><div class="day-focus">Rest</div></div>
+    </div>
+
+    <p class="section-label">Workouts</p>
+    <div class="workouts-grid">
+
+      <div class="workout-card">
+        <div class="workout-header">
+          <div>
+            <div class="workout-day-badge">Monday</div>
+            <div class="workout-title">Heavy Compound Strength</div>
+          </div>
+          <div class="workout-duration">50–60 min</div>
+        </div>
+        <ul class="exercise-list">
+          <li class="exercise-item"><span class="exercise-name">Flat DB Bench Press <span class="equip-tag">DB + Bench</span></span><span class="exercise-sets">4 × 8 heavy</span></li>
+          <li class="exercise-item"><span class="exercise-name">DB Romanian Deadlift <span class="equip-tag">DB</span></span><span class="exercise-sets">4 × 8 heavy</span></li>
+          <li class="exercise-item"><span class="exercise-name">DB Clean & Press <span class="equip-tag">DB</span></span><span class="exercise-sets">4 × 6</span></li>
+          <li class="exercise-item"><span class="exercise-name">Incline DB Row <span class="equip-tag">DB + Bench</span></span><span class="exercise-sets">4 × 10 each</span></li>
+          <li class="exercise-item"><span class="exercise-name">Goblet Squat (heavier) <span class="equip-tag">KB</span></span><span class="exercise-sets">4 × 10</span></li>
+          <li class="exercise-item"><span class="exercise-name">Weighted Plank <span class="equip-tag">KB</span></span><span class="exercise-sets">3 × 40s</span></li>
+        </ul>
+        <div class="workout-note">Heavier than Phase 1 — if it's not hard, add weight. The DB clean & press mirrors the upper body mechanics of a Muay Thai clinch push.</div>
+      </div>
+
+      <div class="workout-card secondary">
+        <div class="workout-header">
+          <div>
+            <div class="workout-day-badge">Tuesday</div>
+            <div class="workout-title">Metabolic Conditioning</div>
+          </div>
+          <div class="workout-duration">40 min</div>
+        </div>
+        <div class="circuit-block">
+          <div class="circuit-title">AMRAP — 5 Rounds — as fast as possible (track time)</div>
+          <ul class="exercise-list">
+            <li class="exercise-item"><span class="exercise-name">KB Swing <span class="equip-tag">KB</span></span><span class="exercise-sets">20 reps</span></li>
+            <li class="exercise-item"><span class="exercise-name">KB Single-Arm Clean (alt) <span class="equip-tag">KB</span></span><span class="exercise-sets">8 each side</span></li>
+            <li class="exercise-item"><span class="exercise-name">Push-Ups <span class="equip-tag">BW</span></span><span class="exercise-sets">15 reps</span></li>
+            <li class="exercise-item"><span class="exercise-name">DB Front Squat <span class="equip-tag">DB</span></span><span class="exercise-sets">12 reps</span></li>
+            <li class="exercise-item"><span class="exercise-name">Burpee <span class="equip-tag">BW</span></span><span class="exercise-sets">8 reps</span></li>
+          </ul>
+        </div>
+        <div class="workout-note">Record your total time each week and beat it. KB single-arm cleans (swing the KB up and "catch" it at shoulder height, one arm at a time) deliver the same explosive hip drive and rotational load that makes this conditioning transfer directly to Muay Thai.</div>
+      </div>
+
+      <div class="workout-card recovery">
+        <div class="workout-header">
+          <div>
+            <div class="workout-day-badge">Wednesday</div>
+            <div class="workout-title">Active Recovery + Mobility</div>
+          </div>
+          <div class="workout-duration">30 min</div>
+        </div>
+        <ul class="exercise-list">
+          <li class="exercise-item"><span class="exercise-name">Hip Flexor Stretch (kneeling)</span><span class="exercise-sets">2 × 60s each</span></li>
+          <li class="exercise-item"><span class="exercise-name">Pigeon Pose</span><span class="exercise-sets">2 × 60s each</span></li>
+          <li class="exercise-item"><span class="exercise-name">Thoracic Rotation (seated)</span><span class="exercise-sets">2 × 10 each</span></li>
+          <li class="exercise-item"><span class="exercise-name">Ankle Circles + Calf Stretch</span><span class="exercise-sets">2 × 30s each</span></li>
+          <li class="exercise-item"><span class="exercise-name">Light Shadow Box (just move)</span><span class="exercise-sets">3 × 2 min</span></li>
+        </ul>
+        <div class="workout-note">Shadow boxing here is about loosening up and remembering how to move — not intensity. Reconnect with your rhythm. This is important, don't skip it.</div>
+      </div>
+
+      <div class="workout-card">
+        <div class="workout-header">
+          <div>
+            <div class="workout-day-badge">Thursday</div>
+            <div class="workout-title">Explosive Power</div>
+          </div>
+          <div class="workout-duration">45 min</div>
+        </div>
+        <ul class="exercise-list">
+          <li class="exercise-item"><span class="exercise-name">KB Swing (heavy) <span class="equip-tag">KB</span></span><span class="exercise-sets">6 × 12</span></li>
+          <li class="exercise-item"><span class="exercise-name">Sprawl + Explosive Push-Up <span class="equip-tag">BW</span></span><span class="exercise-sets">5 × 20</span></li>
+          <li class="exercise-item"><span class="exercise-name">DB Jump Squat (light) <span class="equip-tag">DB</span></span><span class="exercise-sets">4 × 8</span></li>
+          <li class="exercise-item"><span class="exercise-name">Explosive Push-Up <span class="equip-tag">BW</span></span><span class="exercise-sets">4 × 6</span></li>
+          <li class="exercise-item"><span class="exercise-name">DB Power Clean (from floor) <span class="equip-tag">DB</span></span><span class="exercise-sets">4 × 6</span></li>
+        </ul>
+        <div class="workout-note">45–60 sec rest max between sets. DB power clean from floor = explosive hip drive that transfers directly to knee strikes in the clinch. The sprawl + push-up combo builds the same explosive chest and shoulder output as striking conditioning.</div>
+      </div>
+
+      <div class="workout-card">
+        <div class="workout-header">
+          <div>
+            <div class="workout-day-badge">Friday</div>
+            <div class="workout-title">Upper + Core</div>
+          </div>
+          <div class="workout-duration">45 min</div>
+        </div>
+        <ul class="exercise-list">
+          <li class="exercise-item"><span class="exercise-name">Incline DB Press <span class="equip-tag">DB + Bench</span></span><span class="exercise-sets">4 × 10</span></li>
+          <li class="exercise-item"><span class="exercise-name">DB Row (heavy) <span class="equip-tag">DB</span></span><span class="exercise-sets">4 × 10 each</span></li>
+          <li class="exercise-item"><span class="exercise-name">DB Arnold Press <span class="equip-tag">DB</span></span><span class="exercise-sets">3 × 12</span></li>
+          <li class="exercise-item"><span class="exercise-name">Tricep Dip off Bench <span class="equip-tag">Bench</span></span><span class="exercise-sets">3 × max</span></li>
+          <li class="exercise-item"><span class="exercise-name">KB Turkish Get-Up <span class="equip-tag">KB</span></span><span class="exercise-sets">3 × 3 each</span></li>
+          <li class="exercise-item"><span class="exercise-name">Hollow Body Hold <span class="equip-tag">BW</span></span><span class="exercise-sets">3 × 30s</span></li>
+        </ul>
+        <div class="workout-note">Turkish get-ups are optional if form isn't there — but they're worth learning. Full body stability in one movement.</div>
+      </div>
+
+      <div class="workout-card secondary">
+        <div class="workout-header">
+          <div>
+            <div class="workout-day-badge">Saturday</div>
+            <div class="workout-title">Fight Simulation</div>
+          </div>
+          <div class="workout-duration">45–50 min</div>
+        </div>
+        <div class="circuit-block">
+          <div class="circuit-title">8 × 2-Minute Rounds — 1 Minute Rest — Muay Thai Structure</div>
+          <ul class="exercise-list">
+            <li class="exercise-item"><span class="exercise-name">Rounds 1–2: KB Swing + Sprawl + Explosive Push-Up alternating <span class="equip-tag">KB + BW</span></span><span class="exercise-sets">2 min</span></li>
+            <li class="exercise-item"><span class="exercise-name">Rounds 3–4: Push-Up + Jump Squat + Burpee combo <span class="equip-tag">BW</span></span><span class="exercise-sets">2 min</span></li>
+            <li class="exercise-item"><span class="exercise-name">Rounds 5–6: KB Single-Arm Clean + DB Farmer's Carry <span class="equip-tag">KB + DB</span></span><span class="exercise-sets">2 min</span></li>
+            <li class="exercise-item"><span class="exercise-name">Rounds 7–8: DB Thruster + Shadow Box <span class="equip-tag">DB + BW</span></span><span class="exercise-sets">2 min</span></li>
+          </ul>
+        </div>
+        <div class="workout-note">This IS your fight conditioning. 2-min rounds with 1-min rest mirrors Muay Thai timing exactly. Push your output every round — round 8 should be as hard as round 1.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======= PHASE 3 ======= -->
+  <div id="phase3" class="tab-panel">
+    <div class="phase-header">
+      <div>
+        <div class="phase-tag">Phase 03 — Peak</div>
+        <div class="phase-name">Attack</div>
+        <p class="phase-desc" style="margin-top:12px">This is fight prep. High intensity, short rest, relentless output. By now your body has adapted — now we push the ceiling. If Phase 1 was building the base, Phase 3 is testing the roof.</p>
+      </div>
+      <div class="phase-meta">
+        <div class="phase-weeks">9–12</div>
+        <div class="phase-weeks-label">Weeks</div>
+      </div>
+    </div>
+
+    <p class="section-label">Weekly Schedule</p>
+    <div class="schedule-grid">
+      <div class="day-card active-day"><div class="day-name">Mon</div><div class="day-focus">5×5 Strength</div></div>
+      <div class="day-card active-day"><div class="day-name">Tue</div><div class="day-focus">Conditioning</div></div>
+      <div class="day-card active-day"><div class="day-name">Wed</div><div class="day-focus">Mobility</div></div>
+      <div class="day-card active-day"><div class="day-name">Thu</div><div class="day-focus">Fight Sim</div></div>
+      <div class="day-card active-day"><div class="day-name">Fri</div><div class="day-focus">Power</div></div>
+      <div class="day-card active-day"><div class="day-name">Sat</div><div class="day-focus">Gut Check</div></div>
+      <div class="day-card rest"><div class="day-name">Sun</div><div class="day-focus">Rest</div></div>
+    </div>
+
+    <p class="section-label">Workouts</p>
+    <div class="workouts-grid">
+
+      <div class="workout-card">
+        <div class="workout-header">
+          <div>
+            <div class="workout-day-badge">Monday</div>
+            <div class="workout-title">Strength — 5×5 Protocol</div>
+          </div>
+          <div class="workout-duration">50 min</div>
+        </div>
+        <ul class="exercise-list">
+          <li class="exercise-item"><span class="exercise-name">DB Bench Press <span class="equip-tag">DB + Bench</span></span><span class="exercise-sets">5 × 5 heavy</span></li>
+          <li class="exercise-item"><span class="exercise-name">DB Romanian Deadlift <span class="equip-tag">DB</span></span><span class="exercise-sets">5 × 5 heavy</span></li>
+          <li class="exercise-item"><span class="exercise-name">DB Overhead Press <span class="equip-tag">DB</span></span><span class="exercise-sets">5 × 5 heavy</span></li>
+          <li class="exercise-item"><span class="exercise-name">DB Bent-Over Row <span class="equip-tag">DB</span></span><span class="exercise-sets">5 × 5 heavy</span></li>
+          <li class="exercise-item"><span class="exercise-name">Weighted Core Finisher <span class="equip-tag">KB</span></span><span class="exercise-sets">3 × 45s</span></li>
+        </ul>
+        <div class="workout-note">5×5 means heavy — each set should be near your max for that rep count. 2 min rest between sets. Track weights every session and add load where possible.</div>
+      </div>
+
+      <div class="workout-card secondary">
+        <div class="workout-header">
+          <div>
+            <div class="workout-day-badge">Tuesday</div>
+            <div class="workout-title">10-Round Conditioning</div>
+          </div>
+          <div class="workout-duration">35–40 min</div>
+        </div>
+        <div class="circuit-block">
+          <div class="circuit-title">10 × 90s ON / 30s REST — Pick 2 exercises per round, rotate each round</div>
+          <ul class="exercise-list">
+            <li class="exercise-item"><span class="exercise-name">KB Swing + Burpee <span class="equip-tag">KB + BW</span></span><span class="exercise-sets">Rounds 1, 3, 5</span></li>
+            <li class="exercise-item"><span class="exercise-name">Sandbag Clean + Push-Up <span class="equip-tag">SB + BW</span></span><span class="exercise-sets">Rounds 2, 4, 6</span></li>
+            <li class="exercise-item"><span class="exercise-name">DB Thruster + Mountain Climbers <span class="equip-tag">DB + BW</span></span><span class="exercise-sets">Rounds 7, 8</span></li>
+            <li class="exercise-item"><span class="exercise-name">All-Out — KB Swing + G&P + Burpee <span class="equip-tag">All</span></span><span class="exercise-sets">Rounds 9, 10</span></li>
+          </ul>
+        </div>
+        <div class="workout-note">Rounds 9 and 10: everything you have. No pacing, no holding back. This is the equivalent of the championship rounds — who are you?</div>
+      </div>
+
+      <div class="workout-card recovery">
+        <div class="workout-header">
+          <div>
+            <div class="workout-day-badge">Wednesday</div>
+            <div class="workout-title">Mobility + Shadow Box</div>
+          </div>
+          <div class="workout-duration">35 min</div>
+        </div>
+        <ul class="exercise-list">
+          <li class="exercise-item"><span class="exercise-name">Full hip mobility sequence</span><span class="exercise-sets">15 min</span></li>
+          <li class="exercise-item"><span class="exercise-name">Shoulder + thoracic mobility</span><span class="exercise-sets">10 min</span></li>
+          <li class="exercise-item"><span class="exercise-name">Shadow boxing — technique focus</span><span class="exercise-sets">3 × 3 min</span></li>
+        </ul>
+        <div class="workout-note">Shadow box with intent now — jabs, crosses, hooks, teeps, roundhouse, knees. Remember what your hands and feet know. This is mental as much as physical.</div>
+      </div>
+
+      <div class="workout-card secondary">
+        <div class="workout-header">
+          <div>
+            <div class="workout-day-badge">Thursday</div>
+            <div class="workout-title">Fight Simulation — Full Camp</div>
+          </div>
+          <div class="workout-duration">50–60 min</div>
+        </div>
+        <div class="circuit-block">
+          <div class="circuit-title">12 × 2-Minute Rounds — 1 Minute Rest — Full Fight Session</div>
+          <ul class="exercise-list">
+            <li class="exercise-item"><span class="exercise-name">Rounds 1–3: Shadow box + KB Swing <span class="equip-tag">KB + BW</span></span><span class="exercise-sets">Warm-up pace</span></li>
+            <li class="exercise-item"><span class="exercise-name">Rounds 4–6: KB Single-Arm Clean + DB Farmer's Carry + Sprawl <span class="equip-tag">KB + DB</span></span><span class="exercise-sets">Building</span></li>
+            <li class="exercise-item"><span class="exercise-name">Rounds 7–9: Burpee + Push-Up + Jump Squat <span class="equip-tag">BW</span></span><span class="exercise-sets">High intensity</span></li>
+            <li class="exercise-item"><span class="exercise-name">Rounds 10–12: All equipment / all out <span class="equip-tag">All</span></span><span class="exercise-sets">Everything left</span></li>
+          </ul>
+        </div>
+        <div class="workout-note">12 rounds at 2 minutes is a full Muay Thai session. If you can finish this strong in Week 12, you are ready to go back.</div>
+      </div>
+
+      <div class="workout-card">
+        <div class="workout-header">
+          <div>
+            <div class="workout-day-badge">Friday</div>
+            <div class="workout-title">Explosive Power Peak</div>
+          </div>
+          <div class="workout-duration">40 min</div>
+        </div>
+        <ul class="exercise-list">
+          <li class="exercise-item"><span class="exercise-name">KB Swing (max weight) <span class="equip-tag">KB</span></span><span class="exercise-sets">5 × 10</span></li>
+          <li class="exercise-item"><span class="exercise-name">DB Clean & Press <span class="equip-tag">DB</span></span><span class="exercise-sets">5 × 5 heavy</span></li>
+          <li class="exercise-item"><span class="exercise-name">KB Single-Arm Clean (alt) <span class="equip-tag">KB</span></span><span class="exercise-sets">5 × 6 each</span></li>
+          <li class="exercise-item"><span class="exercise-name">Explosive Push-Up <span class="equip-tag">BW</span></span><span class="exercise-sets">4 × 8</span></li>
+          <li class="exercise-item"><span class="exercise-name">Bulgarian Split Squat (heavy) <span class="equip-tag">DB + Bench</span></span><span class="exercise-sets">4 × 6 each</span></li>
+        </ul>
+        <div class="workout-note">Max output on every set. 90 sec rest. This is the last strength session of the week — leave nothing on the floor.</div>
+      </div>
+
+      <div class="workout-card secondary">
+        <div class="workout-header">
+          <div>
+            <div class="workout-day-badge">Saturday</div>
+            <div class="workout-title">Gut Check — No Clock</div>
+          </div>
+          <div class="workout-duration">45–60 min</div>
+        </div>
+        <div class="circuit-block">
+          <div class="circuit-title">Complete All Rounds in Order — Rest Only When Forced</div>
+          <ul class="exercise-list">
+            <li class="exercise-item"><span class="exercise-name">DB Farmer's Carry (heavy) <span class="equip-tag">DB</span></span><span class="exercise-sets">10 × 30m</span></li>
+            <li class="exercise-item"><span class="exercise-name">KB Swing <span class="equip-tag">KB</span></span><span class="exercise-sets">100 reps total</span></li>
+            <li class="exercise-item"><span class="exercise-name">Push-Up <span class="equip-tag">BW</span></span><span class="exercise-sets">100 reps total</span></li>
+            <li class="exercise-item"><span class="exercise-name">KB Single-Arm Clean (alt) <span class="equip-tag">KB</span></span><span class="exercise-sets">5 each × 3 rounds</span></li>
+            <li class="exercise-item"><span class="exercise-name">Burpee <span class="equip-tag">BW</span></span><span class="exercise-sets">50 reps total</span></li>
+          </ul>
+        </div>
+        <div class="workout-note">This is a mental test as much as a physical one. Break the reps into sets if you need to — but finish it. Record your time. Beat it next week.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======= RULES ======= -->
+  <div id="rules" class="tab-panel">
+    <div class="phase-header">
+      <div>
+        <div class="phase-tag">The Non-Negotiables</div>
+        <div class="phase-name">Rules + Fuel</div>
+        <p class="phase-desc" style="margin-top:12px">The training is the easy part. These rules are what separates people who get there from people who don't.</p>
+      </div>
+    </div>
+
+    <div class="rules-section">
+      <p class="section-label">The Laws</p>
+      <div class="rules-grid">
+        <div class="rule-card">
+          <div class="rule-num">01</div>
+          <div class="rule-title">Consistency Beats Intensity</div>
+          <div class="rule-body">A mediocre session completed is worth ten perfect sessions skipped. Show up on the bad days. The sessions you don't want to do are the ones that matter most.</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-num">02</div>
+          <div class="rule-title">Progressive Overload</div>
+          <div class="rule-body">Add weight, reps, or reduce rest every week. If it's the same as last week, you're not getting fitter — you're maintaining. Track everything.</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-num">03</div>
+          <div class="rule-title">Sleep is Training</div>
+          <div class="rule-body">7–9 hours minimum. You don't build fitness during the session — you build it during recovery. Poor sleep stalls fat loss and kills adaptation.</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-num">04</div>
+          <div class="rule-title">Protein Every Meal</div>
+          <div class="rule-body">Muscle is your fat-burning engine. Without enough protein, you'll lose muscle alongside fat and end up weak and depleted. Eggs, meat, fish, Greek yoghurt — every meal.</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-num">05</div>
+          <div class="rule-title">Walk Every Day</div>
+          <div class="rule-body">10,000 steps minimum on all days including rest days. Walking is the underrated fat-loss tool that won't tank your recovery. It adds up enormously over 12 weeks.</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-num">06</div>
+          <div class="rule-title">No Booze for 12 Weeks</div>
+          <div class="rule-body">Alcohol tanks sleep quality, blunts testosterone, increases cortisol, and adds empty calories. You know the game — make the call and stick to it.</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="rules-section">
+      <p class="section-label">Nutrition Framework</p>
+      <div class="nutrition-grid">
+        <div class="macro-card">
+          <div class="macro-icon">🥩</div>
+          <div class="macro-name">Protein</div>
+          <div class="macro-target">2× bodyweight</div>
+          <div class="macro-unit">grams per kg of bodyweight</div>
+        </div>
+        <div class="macro-card">
+          <div class="macro-icon">🍚</div>
+          <div class="macro-name">Carbs</div>
+          <div class="macro-target">Training days</div>
+          <div class="macro-unit">Earn them — around workouts</div>
+        </div>
+        <div class="macro-card">
+          <div class="macro-icon">🥑</div>
+          <div class="macro-name">Fats</div>
+          <div class="macro-target">Don't fear them</div>
+          <div class="macro-unit">Olive oil, nuts, eggs, avocado</div>
+        </div>
+        <div class="macro-card">
+          <div class="macro-icon">💧</div>
+          <div class="macro-name">Water</div>
+          <div class="macro-target">3–4 litres</div>
+          <div class="macro-unit">Per day, more on training days</div>
+        </div>
+      </div>
+
+      <div class="workout-note" style="margin-top:16px">
+        <strong>Simple rule:</strong> Eat real food. Prioritise protein. Reduce processed food and sugar. You do not need to count calories obsessively — if you follow this plan, eat real food in sensible portions, and walk daily, the fat will come off. The key lever is protein: it keeps you full, preserves muscle, and requires more energy to digest.
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="rules-section">
+      <p class="section-label">Warning Signs — Back Off If:</p>
+      <div class="rules-grid">
+        <div class="rule-card">
+          <div class="rule-num" style="font-size:24px">⚠️</div>
+          <div class="rule-title">Joint Pain (Not Muscle Soreness)</div>
+          <div class="rule-body">Muscle soreness is fine — expected. Sharp joint pain in knees, elbows, or lower back is not. Drop the load, check form, and rest. Injuries set you back weeks, not days.</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-num" style="font-size:24px">⚠️</div>
+          <div class="rule-title">Extreme Fatigue Accumulation</div>
+          <div class="rule-body">If by Week 3 you're broken and dreading every session, you've pushed too fast. Drop to 4 sessions instead of 5. Survive Phase 1 before you attack it.</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-num" style="font-size:24px">⚠️</div>
+          <div class="rule-title">Form Breakdown</div>
+          <div class="rule-body">Ego lifts at the wrong stage of your comeback cause injuries. Film yourself. If your form breaks down, reduce the weight — not negotiable.</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="workout-note" style="font-size:14px; line-height:1.7">
+      <strong>The honest truth:</strong> You're not a beginner. You know what real fitness feels like, you know how to move, and you know what it takes to fight. That's an enormous advantage over someone who's never trained. The body adapts faster the second time around — muscle memory is real. This plan is aggressive because you can handle it. The only thing standing between where you are and where you want to be is 12 weeks and your own will to show up. You've already been ready before. Get ready again.
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Valda-built · 12 weeks · No excuses · Oss
+</div>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
